@@ -61,7 +61,7 @@ experimental:
   plugins:
     header-rewrite:
       moduleName: github.com/isayme/traefik-plugin-header-rewrite
-      version: v0.1.0
+      version: v0.0.1
 ```
 
 Local development plugin:
