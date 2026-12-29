@@ -1,0 +1,21 @@
+displayName: "Header Rewrite"
+type: middleware
+import: github.com/isayme/traefik-plugin-header-rewrite
+summary: "Modify request and response HTTP headers with add, set, replace, and remove operations"
+
+testData:
+  request:
+    - op: set
+      key: Cache-Control
+      value: no-cache
+    - op: add
+      key: X-Server
+      value: my-server
+    - op: remove
+      key: "X-Forwarded-*"
+  response:
+    - op: set
+      key: Cache-Control
+      value: no-cache
+    - op: remove
+      key: "Cache-Control"
