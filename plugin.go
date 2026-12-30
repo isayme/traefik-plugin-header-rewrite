@@ -124,6 +124,7 @@ func (p *HeaderRewrite) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 		if req.Header == nil {
 			req.Header = make(http.Header)
 		}
+		// req.Host = "127.0.0.1:3080"
 		applyRules(req.Header, p.request)
 	}
 

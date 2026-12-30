@@ -1,0 +1,18 @@
+services:
+  httpecho:
+    restart: unless-stopped
+    container_name: httpecho
+    command:
+      - /app/httpecho
+    image: isayme/httpecho:latest
+
+  traefik-proxy:
+    restart: unless-stopped
+    container_name: traefik-proxy
+    image: traefik:v3.8
+
+    volumes:
+      - ./traefik.yml:/etc/traefik/traefik.yml
+      - ../:/plugins-local/src/github.com/isayme/traefik-plugin-header-rewrite
+    ports:
+      - 8080:80
