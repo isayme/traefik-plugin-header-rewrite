@@ -1,0 +1,94 @@
+
+http:
+  routers:
+    httpecho1:
+      entryPoints:
+        - web
+        - websecure
+      service: httpecho
+      middlewares:
+        - my-header-rewrite-1
+      rule: Host(`echo1.localtest.me`)
+    httpecho2:
+      entryPoints:
+        - web
+        - websecure
+      service: httpecho
+      middlewares:
+        - my-header-rewrite-2
+      rule: Host(`echo2.localtest.me`)
+    httpecho3:
+      entryPoints:
+        - web
+        - websecure
+      service: httpecho
+      middlewares:
+        - my-header-rewrite-2
+      rule: Host(`echo3.localtest.me`)
+    httpecho4:
+      entryPoints:
+        - web
+        - websecure
+      service: httpecho
+      middlewares:
+        - my-header-rewrite-2
+        - append-test-headers
+      rule: Host(`echo4.localtest.me`)
+
+  services:
+    httpecho:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://httpecho:3000
+
+  middlewares:
+    my-header-rewrite-1:
+      plugin:
+        header-rewrite:
+          request:
+            - op: set
+              key: 'Host'
+              value: 'not-echo1.localtest.me'
+
+    append-test-headers:
+      headers:
+        customResponseHeaders:
+          x-aa: '1'
+          x-bb: '2'
+          x-cc: '3'
+          x-dd: '4'
+          x-ee-a: '5'
+          x-ee-b: '6'
+          
+    my-header-rewrite-2:
+      plugin:
+        header-rewrite:
+          request:
+            - op: set
+              key: 'x-A'
+              value: 'v-a'
+            - op: add
+              key: 'x-D'
+              value: 'x-d'
+            - op: replace
+              key: 'x-b'
+              value: 'v-b'
+            - op: remove
+              key: 'x-C'
+            - op: remove
+              key: 'x-proxy-*'
+          response:
+            - op: set
+              key: 'x-AA'
+              value: 'v-aa'
+            - op: replace
+              key: 'x-BB'
+              value: 'v-bb'
+            - op: add
+              key: 'x-CC'
+              value: 'v-cc'
+            - op: remove
+              key: 'x-DD'
+            - op: remove
+              key: 'x-EE-*'

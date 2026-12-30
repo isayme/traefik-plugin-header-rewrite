@@ -1,0 +1,27 @@
+experimental:
+  localPlugins:
+    header-rewrite:
+      moduleName: "github.com/isayme/traefik-plugin-header-rewrite"
+
+log:
+  level: DEBUG
+  format: common
+
+api:
+  debug: false
+  insecure: true
+  dashboard: true
+
+entryPoints:
+  web:
+    address: :80
+
+  websecure:
+    address: :443
+    http:
+      tls: {}
+
+providers:
+    file:
+        watch: true
+        directory: /etc/traefik/dynamic-conf

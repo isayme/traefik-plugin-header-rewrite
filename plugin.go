@@ -124,7 +124,7 @@ func (p *HeaderRewrite) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 		if req.Header == nil {
 			req.Header = make(http.Header)
 		}
-		// req.Host = "127.0.0.1:3080"
+		applyHostRules(req, p.request)
 		applyRules(req.Header, p.request)
 	}
 
@@ -162,6 +162,41 @@ func applyRules(header http.Header, rules []compiledRule) {
 			}
 		case opRemove:
 			removeHeaders(header, r.pattern)
+		}
+	}
+}
+
+// applyHostRules applies rules targeting the Host header to req.Host. In
+// net/http requests the Host header is promoted to req.Host and is no longer
+// part of req.Header, so rewriting only req.Header would not affect proxying.
+func applyHostRules(req *http.Request, rules []compiledRule) {
+	for i := range rules {
+		r := &rules[i]
+		isHost := r.op != opRemove && strings.EqualFold(r.key, "Host")
+
+		switch r.op {
+		case opAdd:
+			if !isHost {
+				continue
+			}
+			if req.Host == "" {
+				req.Host = r.value
+			} else {
+				req.Host += ", " + r.value
+			}
+		case opSet:
+			if isHost {
+				req.Host = r.value
+			}
+		case opReplace:
+			if isHost && req.Host != "" {
+				req.Host = r.value
+			}
+		case opRemove:
+			matched, err := path.Match(r.pattern, strings.ToLower(req.Host))
+			if err == nil && matched {
+				req.Host = ""
+			}
 		}
 	}
 }

@@ -13,6 +13,8 @@ services:
 
     volumes:
       - ./traefik.yml:/etc/traefik/traefik.yml
+      - ./dynamic-conf:/etc/traefik/dynamic-conf
       - ../:/plugins-local/src/github.com/isayme/traefik-plugin-header-rewrite
     ports:
-      - 8080:80
+      - 8090:80
+      - 8080:8080

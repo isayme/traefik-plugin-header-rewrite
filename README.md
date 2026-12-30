@@ -15,6 +15,8 @@ Header names are matched case-insensitively.
 
 Rules are applied in the order they are declared.
 
+Request rules targeting `Host` update the request's `Host` field as well, so the rewritten value is used when forwarding the request to the upstream service.
+
 ## Configuration
 
 ```yaml
@@ -79,3 +81,11 @@ experimental:
 go vet ./...
 go test ./...
 ```
+
+Integration tests (requires Docker and `jq`):
+
+```bash
+./test/test.sh
+```
+
+Set `KEEP_ENV=1` to keep the Docker Compose environment running, or `SKIP_COMPOSE=1` to test against an already running environment.
