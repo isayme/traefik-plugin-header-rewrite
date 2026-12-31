@@ -1,5 +1,9 @@
 # traefik-plugin-header-rewrite
 
+![Github Actions](https://img.shields.io/github/actions/workflow/status/isayme/traefik-plugin-header-rewrite/ci.yml?style=flat-square&branch=master)
+![Go Version](https://img.shields.io/github/go-mod/go-version/isayme/traefik-plugin-header-rewrite?style=flat-square)
+![GitHub Tag](https://img.shields.io/github/v/tag/isayme/traefik-plugin-header-rewrite)
+
 A Traefik plugin to modify request and response HTTP headers.
 
 ## Operations
